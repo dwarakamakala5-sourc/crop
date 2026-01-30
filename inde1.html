@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Precision Agriculture Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#F3F7F5] text-[#1B4332]">
+
+    <!-- Sidebar Navigation -->
+    <nav class="fixed left-0 top-0 h-full w-20 bg-white border-r border-gray-200 flex flex-col items-center py-8 gap-10 z-50">
+        <div class="w-12 h-12 bg-[#2D6A4F] rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-200">🌱</div>
+        <div class="flex flex-col gap-8">
+            <button class="nav-icon active">🏠</button>
+            <button class="nav-icon">📊</button>
+            <button class="nav-icon">🛰️</button>
+            <button class="nav-icon">⚙️</button>
+        </div>
+        <div class="mt-auto">
+            <select id="langSwitcher" class="text-xs font-bold border rounded p-1">
+                <option value="en">EN</option>
+                <option value="hi">HI</option>
+                <option value="te">TE</option>
+            </select>
+        </div>
+    </nav>
+
+    <main class="ml-20 p-8">
+        <!-- Header Section -->
+        <header class="flex justify-between items-end mb-8">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight">Farm <span class="text-[#2D6A4F]">Command Center</span></h1>
+                <p class="text-gray-500 font-medium">Real-time satellite diagnostics and crop intelligence.</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="stat-pill">
+                    <span class="text-xs uppercase text-gray-400 block">Market Trend</span>
+                    <span class="font-bold" id="marketPrice">Wheat: ₹2,125 ↑</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="text-xs uppercase text-gray-400 block">System Status</span>
+                    <span class="font-bold text-emerald-600">AI Active</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-12 gap-8">
+            <!-- Left: Map Control -->
+            <div class="col-span-12 lg:col-span-8">
+                <div class="card p-0 overflow-hidden relative">
+                    <div id="map"></div>
+                    <div class="map-tag">GPS: <span id="coords">Select Location</span></div>
+                </div>
+            </div>
+
+            <!-- Right: Field Controls -->
+            <div class="col-span-12 lg:col-span-4 space-y-6">
+                <div class="card">
+                    <h3 class="card-title">Field Diagnostics</h3>
+                    <div class="space-y-4">
+                        <div class="input-group">
+                            <label>Soil Composition</label>
+                            <select id="soilType" class="modern-select">
+                                <option value="alluvial">Alluvial Basin</option>
+                                <option value="black">Black Volcanic</option>
+                                <option value="red">Red Ferralsol</option>
+                                <option value="loamy">Loamy Topsoil</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label>Budget</label>
+                                <select id="budget" class="modern-select">
+                                    <option value="low">Economic</option>
+                                    <option value="high">Enterprise</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Risk Factor</label>
+                                <select id="risk" class="modern-select">
+                                    <option value="safe">Balanced</option>
+                                    <option value="growth">High-Yield</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="runDiagnostic()" class="btn-main">Generate AI Insights</button>
+                    </div>
+                </div>
+
+                <!-- Secondary Stats -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="card text-center py-6">
+                        <div class="text-3xl font-bold text-[#2D6A4F]" id="healthScore">--</div>
+                        <div class="text-[10px] uppercase font-bold text-gray-400">Soil Health</div>
+                    </div>
+                    <div class="card text-center py-6">
+                        <div class="text-3xl font-bold text-amber-500" id="rainProb">--</div>
+                        <div class="text-[10px] uppercase font-bold text-gray-400">Precipitation</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom: AI Results -->
+            <div class="col-span-12">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold">Recommended Cultivations</h3>
+                    <div class="h-px bg-gray-200 flex-grow mx-6"></div>
+                </div>
+                <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Results populated by JS -->
+                    <div class="col-span-full py-20 text-center text-gray-400 bg-white rounded-3xl border-2 border-dashed border-gray-100">
+                        Select a location on the satellite map to begin diagnostic.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
